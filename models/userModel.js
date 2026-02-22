@@ -16,7 +16,7 @@ const userSchema = mongoose.Schema(
   { timestamps: true }
 );
 
-// পাসওয়ার্ড সেভ করার আগে হ্যাশ (Encrypt) করার জন্য মিডলওয়্যার
+
 userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) {
     next();
@@ -25,7 +25,7 @@ userSchema.pre("save", async function (next) {
   this.password = await bcrypt.hash(this.password, salt);
 });
 
-// পাসওয়ার্ড ম্যাচ করার জন্য মেথড (লগইন এর সময় লাগবে)
+
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };

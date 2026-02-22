@@ -65,9 +65,7 @@ export const authUser = asyncHandler(async (req, res) => {
 
 
 
-// @desc    Get or Search all users
-// @route   GET /api/user?search=shuvo
-// @access  Public (পরে আমরা এটাকে Private করব)
+
 export const allUsers = asyncHandler(async (req, res) => {
   const keyword = req.query.search
     ? {
@@ -78,8 +76,6 @@ export const allUsers = asyncHandler(async (req, res) => {
       }
     : {};
 
-  // বর্তমান ইউজার ছাড়া বাকি সব ইউজারকে সার্চ করে নিয়ে আসবে
-  // আপাতত আমরা সব ইউজারকেই আনব, পরে প্রোটেকশন অ্যাড করব
   const users = await User.find(keyword);
   res.send(users);
 });
